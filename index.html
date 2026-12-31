@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AM19 Admin" />
-    <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
   <style>
     :root {
@@ -29,7 +29,7 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 36px; }
 
-    /* Centered Green Top Bar: Exact-Center Title + Logo Just to Its Left + Right Actions */
+    /* Centered Green Top Bar: Exact-Center Title + Transparent Logo Left + Right Actions */
     .topbar {
       position: sticky; top: 0; z-index: 20;
       background: var(--brand); color: #fff;
@@ -43,8 +43,7 @@
       padding-right: 8px;
     }
     .brand-logo {
-      height: 36px; width: auto; object-fit: contain;
-      border-radius: 7px; display: block;
+      height: 36px; width: auto; object-fit: contain; display: block;
     }
     .topbar-title {
       margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: 0.2px;
@@ -127,7 +126,7 @@
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
     .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 8px; width: auto; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
 
     /* Info Strip & Live Estimate */
@@ -200,22 +199,26 @@
       background: #fff; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
       border-radius: 16px; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.25);
     }
-    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-hdr h3 { margin: 0; font-size: 16px; color: var(--brand); }
     .close-x { background: #f3f4f6; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
 
-    .internal-box {
+    .pdf-card-ext {
+      background: #ecfdf5; border: 1.5px solid #86efac; border-radius: 12px;
+      padding: 13px; margin-bottom: 12px;
+    }
+    .pdf-card-int {
       background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 12px; margin-bottom: 14px;
+      padding: 13px;
     }
     .section-tag {
       font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.5px; margin-bottom: 6px;
+      letter-spacing: 0.5px; margin-bottom: 4px;
     }
-    .caption-box {
-      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px; background: #f8fafc; border: 1px solid #d1d5db;
-      border-radius: 10px; padding: 10px; min-height: 175px; color: #111827;
+    .file-pill {
+      font-size: 11.5px; color: #374151; background: #ffffff;
+      border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 9px;
+      margin: 6px 0 8px; word-break: break-all;
     }
 
     .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 14px; }
@@ -226,7 +229,7 @@
       background: var(--brand-soft); padding: 6px 10px; border-radius: 8px; text-decoration: none;
     }
     .auth-logo-wrap { text-align: center; margin-bottom: 10px; }
-    .auth-logo-wrap img { height: 74px; border-radius: 12px; }
+    .auth-logo-wrap img { height: 74px; border-radius: 14px; }
     .app-footer {
       text-align: center; font-size: 11px; color: var(--muted);
       margin-top: 16px; padding: 4px 0;
@@ -236,7 +239,7 @@
 <body>
   <div class="topbar">
     <div class="topbar-left">
-      <img src="logo.png" alt="AM19 Suites" class="brand-logo" onerror="this.style.display='none'" />
+      <img src="logo.png" alt="AM19 Suites" class="brand-logo" onerror="if(!this._fb){this._fb=1;this.src='logo.jpeg';}else{this.style.display='none';}" />
     </div>
     <h1 class="topbar-title">AM19 Suites Admin</h1>
     <div id="topActions" class="top-actions hidden">
@@ -249,7 +252,7 @@
     <!-- ==================== AUTH SCREEN ==================== -->
     <div id="authView" class="card">
       <div class="auth-logo-wrap">
-        <img src="logo.png" alt="AM19 Suites" onerror="this.style.display='none'" />
+        <img src="icon.png" alt="AM19 Suites" onerror="if(!this._fb){this._fb=1;this.src='logo.png';}else{this.style.display='none';}" />
       </div>
       <h2 style="text-align:center;">Unlock Admin Console</h2>
       <div class="sub" style="text-align:center;">Saved securely only on this device (nothing stored on GitHub)</div>
@@ -360,7 +363,7 @@
           <div id="liveEstimate" class="preview-box hidden"></div>
 
           <button id="saveMeterBtn" class="btn btn-primary" style="margin-top:14px;" onclick="saveMeterReading()">
-            Save Reading &amp; Generate Statement
+            Save Reading &amp; Generate Dual PDFs
           </button>
         </div>
       </div>
@@ -393,44 +396,52 @@
 
         <div class="card">
           <h3>Recent Bills (Reissue / Adjust)</h3>
-          <div class="sub">Re-open or adjust any recent statement</div>
+          <div class="sub">Generate Dual PDFs or adjust any recent statement</div>
           <div id="recentList"></div>
         </div>
       </div>
 
-      <div class="app-footer">Master Tracker · Sankranti Sync · v4.2</div>
+      <div class="app-footer">Master Tracker · Sankranti Sync · v5</div>
     </div>
   </div>
 
-  <!-- ==================== STATEMENT MODAL ==================== -->
+  <!-- ==================== DUAL-PDF STATEMENT MODAL ==================== -->
   <div id="stmtModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-hdr">
-        <h3 id="stmtTitle">Statement Ready</h3>
+        <h3 id="stmtTitle">Statements Ready</h3>
         <button class="close-x" onclick="closeModal('stmtModal')">Close</button>
       </div>
 
-      <!-- INTERNAL SECTION (STRICTLY FOR YOU) -->
-      <div class="internal-box">
-        <div class="section-tag" style="color:#14532d;">Internal Record (AM19 Suites — Strictly Internal)</div>
-        <div id="stmtInternalDetails" style="font-size:12.5px; line-height:1.55; color:#1f2937;"></div>
-        <div id="stmtPhotoLinks" class="photo-links"></div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadPdf()">Download Internal PDF</button>
-          <a id="stmtDriveLink" class="btn btn-secondary btn-sm" style="width:100%;" target="_blank" rel="noopener">Open PDF in Drive</a>
-        </div>
-        <button id="stmtShareBtn" class="btn btn-secondary btn-sm hidden" style="width:100%; margin-top:6px;" onclick="sharePdfFile()">
-          Share Internal PDF
+      <!-- 1) EXTERNAL PDF (FOR TENANT — CLEAN, NO AM19 SUITES, ABHEY MEHTA + QR) -->
+      <div class="pdf-card-ext">
+        <div class="section-tag" style="color:#0c5c2b;">1. Tenant Statement PDF (External · Ready to Send)</div>
+        <div style="font-size:11.5px; color:#14532d;">Zero AM19 Suites branding · Payee: <strong id="extPayeeLbl">Abhey Mehta</strong> · Includes UPI &amp; QR</div>
+        <div id="extFileName" class="file-pill"></div>
+
+        <button id="extShareBtn" class="btn btn-wa hidden" onclick="sharePdf('external')">
+          Share Tenant PDF (WhatsApp / Share Sheet)
         </button>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" style="width:100%;" onclick="downloadPdf('external')">Download Tenant PDF</button>
+          <a id="extDriveLink" class="btn btn-secondary btn-sm" style="width:100%;" target="_blank" rel="noopener">Open in Drive</a>
+        </div>
       </div>
 
-      <!-- TENANT MESSAGE SECTION (CLEAN — NO AM19 SUITES / NO BANK OR UPI) -->
-      <div class="section-tag" style="color:#166534;">Tenant Message (Clean · Send QR/UPI Manually Later)</div>
-      <textarea id="stmtCaption" class="caption-box" oninput="syncWaLink()"></textarea>
+      <!-- 2) INTERNAL PDF (SQUARE CARD · AM19 SUITES · NO PAYMENT / NO QR) -->
+      <div class="pdf-card-int">
+        <div class="section-tag" style="color:#374151;">2. Internal Record PDF (AM19 Suites · Strictly Internal)</div>
+        <div id="stmtInternalDetails" style="font-size:12.5px; line-height:1.55; color:#1f2937; margin-top:6px;"></div>
+        <div id="stmtPhotoLinks" class="photo-links"></div>
+        <div id="intFileName" class="file-pill" style="margin-top:8px;"></div>
 
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyCaption()">Copy Tenant Text</button>
-        <a id="stmtWaLink" class="btn btn-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadPdf('internal')">Download Internal PDF</button>
+          <a id="intDriveLink" class="btn btn-secondary btn-sm" style="width:100%;" target="_blank" rel="noopener">Open in Drive</a>
+        </div>
+        <button id="intShareBtn" class="btn btn-secondary btn-sm hidden" style="width:100%; margin-top:6px;" onclick="sharePdf('internal')">
+          Share Internal PDF
+        </button>
       </div>
     </div>
   </div>
@@ -474,7 +485,7 @@
   <div id="adjModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-hdr">
-        <h3>Adjust &amp; Reissue Statement</h3>
+        <h3>Adjust &amp; Reissue PDFs</h3>
         <button class="close-x" onclick="closeModal('adjModal')">Close</button>
       </div>
       <div id="adjSummary" class="sub"></div>
@@ -487,7 +498,7 @@
       <input id="adjNotes" type="text" placeholder="e.g., Plumber visit / AC gas refill" />
 
       <button id="confirmAdjBtn" class="btn btn-primary" style="margin-top:14px;" onclick="submitAdjust()">
-        Update Ledger &amp; Generate Revised Statement
+        Update Ledger &amp; Generate Revised PDFs
       </button>
     </div>
   </div>
@@ -813,7 +824,7 @@
 
       const btn = document.getElementById('saveMeterBtn');
       btn.disabled = true;
-      btn.textContent = 'Saving & generating statement...';
+      btn.textContent = 'Saving & generating Dual PDFs...';
       try {
         const mainFile = document.getElementById('mMainFile').files[0];
         const subFile = document.getElementById('mSubFile').files[0];
@@ -851,7 +862,7 @@
         showToast(e.message, true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save Reading & Generate Statement';
+        btn.textContent = 'Save Reading & Generate Dual PDFs';
       }
     }
 
@@ -982,7 +993,7 @@
             <div class="btn-row-3">
               <button class="btn btn-primary btn-sm" style="width:100%;" onclick="openPaidModal('unpaid', ${idx})">Mark Paid</button>
               <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="openAdjModal('unpaid', ${idx})">Adjust</button>
-              <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="reissueOnly('${esc(b.billId)}')">Statement</button>
+              <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="reissueOnly('${esc(b.billId)}')">PDFs</button>
             </div>
           </div>
         `).join('');
@@ -1014,14 +1025,14 @@
             </div>
             <div style="display:flex; gap:6px;">
               <button class="btn btn-secondary btn-sm" onclick="openAdjModal('recentBills', ${idx})">Adjust</button>
-              <button class="btn btn-secondary btn-sm" onclick="reissueOnly('${esc(b.billId)}')">Statement</button>
+              <button class="btn btn-secondary btn-sm" onclick="reissueOnly('${esc(b.billId)}')">PDFs</button>
             </div>
           </div>
         `).join('');
       }
     }
 
-    /* ==================== MODALS: PAID / ADJUST / STATEMENT ==================== */
+    /* ==================== MODALS: PAID / ADJUST / DUAL PDFs ==================== */
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
@@ -1084,7 +1095,7 @@
     async function submitAdjust() {
       const btn = document.getElementById('confirmAdjBtn');
       btn.disabled = true;
-      btn.textContent = 'Updating & generating statement...';
+      btn.textContent = 'Updating & generating Dual PDFs...';
       try {
         const res = await callApi('admin_adjust_and_reissue', {
           billId: document.getElementById('adjBillId').value,
@@ -1098,12 +1109,12 @@
         showToast(e.message, true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Update Ledger & Generate Revised Statement';
+        btn.textContent = 'Update Ledger & Generate Revised PDFs';
       }
     }
 
     async function reissueOnly(billId) {
-      showToast('Generating Statement...', false);
+      showToast('Generating Dual PDFs...', false);
       try {
         const res = await callApi('admin_regenerate_statement', { billId: billId });
         openStatementModal(res);
@@ -1112,14 +1123,12 @@
       }
     }
 
-    function syncWaLink() {
-      const text = document.getElementById('stmtCaption').value;
-      document.getElementById('stmtWaLink').href = 'https://wa.me/?text=' + encodeURIComponent(text);
-    }
-
     function openStatementModal(res) {
       STATE.lastStatement = res;
-      document.getElementById('stmtTitle').textContent = res.isRevised ? 'Revised Statement Ready' : 'Statement Ready';
+      document.getElementById('stmtTitle').textContent = res.isRevised ? 'Revised PDFs Ready' : 'Dual PDFs Ready';
+      document.getElementById('extPayeeLbl').textContent = res.externalPayeeName || 'Abhey Mehta';
+      document.getElementById('extFileName').textContent = res.externalPdfFileName || 'Statement.pdf';
+      document.getElementById('intFileName').textContent = res.internalPdfFileName || 'AM19_Internal_Statement.pdf';
 
       const elecPeriodTag = res.elecPeriodLabel ? ' (' + esc(res.elecPeriodLabel) + ')' : '';
       const detailsHtml = `
@@ -1133,12 +1142,6 @@
           ${Number(res.adjustments) !== 0 ? `<div><strong>Adjustments:</strong> ₹${fmtINR(res.adjustments)} ${res.adjNotes ? '<span style="color:#4b5563;">(' + esc(res.adjNotes) + ')</span>' : ''}</div>` : ''}
           <div style="margin-top:4px; color:#0c5c2b; font-weight:700;">Total Payable: ₹${fmtINR(res.totalDue)}</div>
         </div>
-        ${(res.paymentUpiId || res.paymentBankDetails) ? `
-        <div style="border-top:1px dashed #cbd5e1; margin-top:6px; padding-top:6px; font-size:11.5px; color:#4b5563;">
-          ${res.paymentAccountName ? `<div><strong>Payee:</strong> ${esc(res.paymentAccountName)}</div>` : ''}
-          ${res.paymentUpiId ? `<div><strong>UPI (Manual Send):</strong> ${esc(res.paymentUpiId)}</div>` : ''}
-          ${res.paymentBankDetails ? `<div><strong>Bank:</strong> ${esc(res.paymentBankDetails)}</div>` : ''}
-        </div>` : ''}
       `;
       document.getElementById('stmtInternalDetails').innerHTML = detailsHtml;
 
@@ -1147,35 +1150,19 @@
       if (res.subPhotoUrl) photos.push(`<a href="${esc(res.subPhotoUrl)}" target="_blank" rel="noopener">Side Meter Photo</a>`);
       document.getElementById('stmtPhotoLinks').innerHTML = photos.join('');
 
-      document.getElementById('stmtCaption').value = res.whatsappText || '';
-      syncWaLink();
+      const extDrive = document.getElementById('extDriveLink');
+      extDrive.href = res.externalPdfUrl || '#';
+      extDrive.classList.toggle('hidden', !res.externalPdfUrl);
 
-      const driveLink = document.getElementById('stmtDriveLink');
-      driveLink.href = res.pdfUrl || '#';
-      driveLink.classList.toggle('hidden', !res.pdfUrl);
+      const intDrive = document.getElementById('intDriveLink');
+      intDrive.href = res.internalPdfUrl || '#';
+      intDrive.classList.toggle('hidden', !res.internalPdfUrl);
 
-      const shareBtn = document.getElementById('stmtShareBtn');
-      shareBtn.classList.toggle('hidden', !(navigator.share && navigator.canShare));
+      const canShareFiles = Boolean(navigator.share && navigator.canShare);
+      document.getElementById('extShareBtn').classList.toggle('hidden', !canShareFiles);
+      document.getElementById('intShareBtn').classList.toggle('hidden', !canShareFiles);
 
       document.getElementById('stmtModal').classList.remove('hidden');
-    }
-
-    async function copyCaption() {
-      const text = document.getElementById('stmtCaption').value;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          throw new Error('fallback');
-        }
-        showToast('Tenant message copied!', false);
-      } catch (e) {
-        const ta = document.getElementById('stmtCaption');
-        ta.focus();
-        ta.select();
-        document.execCommand('copy');
-        showToast('Tenant message copied!', false);
-      }
     }
 
     function pdfBase64ToBlob(b64) {
@@ -1185,35 +1172,41 @@
       return new Blob([bytes], { type: 'application/pdf' });
     }
 
-    function downloadPdf() {
+    function getPdfPayload(kind) {
       const s = STATE.lastStatement;
-      if (!s || !s.pdfBase64) return showToast('No PDF data available.', true);
-      const blob = pdfBase64ToBlob(s.pdfBase64);
+      if (!s) return null;
+      if (kind === 'external') {
+        return { base64: s.externalPdfBase64, fileName: s.externalPdfFileName || 'Statement.pdf' };
+      }
+      return { base64: s.internalPdfBase64, fileName: s.internalPdfFileName || 'AM19_Internal_Statement.pdf' };
+    }
+
+    function downloadPdf(kind) {
+      const p = getPdfPayload(kind);
+      if (!p || !p.base64) return showToast('No PDF data available.', true);
+      const blob = pdfBase64ToBlob(p.base64);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = s.pdfFileName || 'AM19_Internal_Statement.pdf';
+      a.download = p.fileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
-    async function sharePdfFile() {
-      const s = STATE.lastStatement;
-      if (!s || !s.pdfBase64) return;
+    async function sharePdf(kind) {
+      const p = getPdfPayload(kind);
+      if (!p || !p.base64) return showToast('No PDF data available.', true);
       try {
-        const file = new File([pdfBase64ToBlob(s.pdfBase64)], s.pdfFileName || 'AM19_Internal_Statement.pdf', { type: 'application/pdf' });
+        const file = new File([pdfBase64ToBlob(p.base64)], p.fileName, { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: s.pdfFileName
-          });
+          await navigator.share({ files: [file], title: p.fileName });
         } else {
-          downloadPdf();
+          downloadPdf(kind);
         }
       } catch (e) {
-        if (e.name !== 'AbortError') showToast('Use Download Internal PDF or Open PDF in Drive.', true);
+        if (e.name !== 'AbortError') showToast('Use Download PDF or Open in Drive.', true);
       }
     }
 
