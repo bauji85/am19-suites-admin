@@ -65,10 +65,8 @@
       .icon-btn { padding: 6px 7px; font-size: 10.5px; }
     }
 
-    /* Main Container */
     .wrap { max-width: 540px; margin: 14px auto; padding: 0 12px; }
 
-    /* Tabs */
     .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       background: #e5e7eb; padding: 4px; border-radius: 12px; margin-bottom: 14px;
@@ -85,7 +83,6 @@
     }
     .badge.warn { background: var(--warn); }
 
-    /* Cards & Forms */
     .card {
       background: var(--card); border-radius: 14px; padding: 16px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 12px;
@@ -111,7 +108,6 @@
     .inline-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
     .inline-row input { flex: 1; min-width: 0; }
 
-    /* Buttons */
     .btn {
       width: 100%; padding: 12px 14px; border-radius: 10px; border: none;
       font-size: 14px; font-weight: 600; cursor: pointer; text-align: center;
@@ -129,7 +125,6 @@
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
 
-    /* Info Strip & Live Estimate */
     .info-strip {
       background: var(--brand-soft); border: 1px solid #bbf7d0; border-radius: 10px;
       padding: 10px 12px; font-size: 12px; color: #14532d; margin-top: 10px;
@@ -155,7 +150,6 @@
       font-weight: 700; color: var(--brand); font-size: 15px;
     }
 
-    /* Pills & Alerts */
     .pill {
       display: inline-block; font-size: 11px; font-weight: 700;
       padding: 2px 8px; border-radius: 99px;
@@ -179,7 +173,7 @@
       border-radius: 8px; padding: 8px 10px; font-size: 12px; margin-top: 8px;
     }
 
-    details { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: #fafafa; }
+    details { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fafafa; }
     summary { font-size: 13px; font-weight: 600; color: #374151; cursor: pointer; }
 
     .check-row {
@@ -188,7 +182,6 @@
     }
     .check-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(17,24,39,0.58);
       z-index: 50; display: flex; align-items: flex-end; justify-content: center;
@@ -368,12 +361,20 @@
         </div>
       </div>
 
-      <!-- TAB 2: CARETAKER APPROVALS -->
+      <!-- TAB 2: CARETAKER APPROVALS & LINK GENERATOR -->
       <div id="view-approvals" class="hidden">
+        <div class="card">
+          <h3>Caretaker Photo-Drop Link (Banner-Free)</h3>
+          <div class="sub">Share this permanent link + your 4-digit DROPPER_PIN. Works on all Android &amp; iPhone browsers with zero financial visibility.</div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="copyCaretakerLink()">Copy Caretaker Link</button>
+            <a id="waCaretakerLink" class="btn btn-wa btn-sm" style="width:100%;" target="_blank" rel="noopener">Send via WhatsApp</a>
+          </div>
+        </div>
         <div id="approvalsList"></div>
       </div>
 
-      <!-- TAB 3: BILLS, SANKRANTI SYNC & EXPIRING LEASES -->
+      <!-- TAB 3: BILLS, SANKRANTI SYNC, LEASES & OPTIMIZER -->
       <div id="view-bills" class="hidden">
         <div class="sankranti-bar">
           <div>
@@ -385,12 +386,12 @@
 
         <div class="card">
           <h3>Unpaid &amp; Partial Bills</h3>
-          <div class="sub">Marking a bill Paid auto-completes its task in Sankranti</div>
+          <div class="sub">Marking a bill Paid auto-completes its task in Sankranti &amp; triggers Yield Sweep when all properties are Paid</div>
           <div id="unpaidList"></div>
         </div>
 
         <div id="expiringCard" class="card hidden">
-          <h3>Expiring Leases (&le; 60 Days)</h3>
+          <h3>Leases Approaching Renewal (&le; 90 Days)</h3>
           <div id="expiringList"></div>
         </div>
 
@@ -399,9 +400,36 @@
           <div class="sub">Generate Dual PDFs or adjust any recent statement</div>
           <div id="recentList"></div>
         </div>
+
+        <!-- MAINTENANCE & PDF SIZE OPTIMIZER -->
+        <details class="card" style="padding:14px 16px;">
+          <summary style="color:#0c5c2b;">Tools: Shrink PDF File Size &amp; Organize Drive Folders</summary>
+          <div class="sub" style="margin-top:8px;">
+            Cuts 2.2 MB PDFs down to ~50 KB by saving a compact logo &amp; QR for PDF embedding, and organizes all property folders.
+          </div>
+
+          <button id="optLogoBtn" class="btn btn-primary btn-sm" style="width:100%; margin-top:6px;" onclick="optimizeLogoForPdf()">
+            1. Shrink Logo for Tiny PDFs (Auto from logo.png)
+          </button>
+
+          <label for="optQrFile" style="margin-top:12px;">2. Shrink Payment QR for Tiny External PDFs (Optional)</label>
+          <input id="optQrFile" type="file" accept="image/*" />
+          <button id="optQrBtn" class="btn btn-secondary btn-sm" style="width:100%; margin-top:6px;" onclick="optimizeQrForPdf()">
+            Upload &amp; Shrink QR for PDFs
+          </button>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="orgFoldersBtn" class="btn btn-secondary btn-sm" style="width:100%;" onclick="organizeFoldersNow()">
+              Organize Drive Folders
+            </button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadCompactIcon()">
+              Download 180px icon.png
+            </button>
+          </div>
+        </details>
       </div>
 
-      <div class="app-footer">Master Tracker · Sankranti Sync · v5</div>
+      <div class="app-footer">Master Tracker · Sankranti 8-Point Sync · v6.1</div>
     </div>
   </div>
 
@@ -409,7 +437,7 @@
   <div id="stmtModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-hdr">
-        <h3 id="stmtTitle">Statements Ready</h3>
+        <h3 id="stmtTitle">Dual PDFs Ready</h3>
         <button class="close-x" onclick="closeModal('stmtModal')">Close</button>
       </div>
 
@@ -552,7 +580,7 @@
       el.textContent = msg;
       el.className = 'toast ' + (isErr ? 'err' : 'ok');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 4200);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 4500);
     }
 
     function fmtINR(n) {
@@ -565,20 +593,23 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function compressImage(file) {
+    function compressImage(file, maxW, quality) {
       return new Promise((resolve, reject) => {
         if (!file) return resolve('');
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const maxW = 1400;
-            const scale = Math.min(1, maxW / img.width);
+            const limit = maxW || 1400;
+            const scale = Math.min(1, limit / img.width);
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.82));
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality || 0.82));
           };
           img.onerror = () => reject(new Error('Could not read image file.'));
           img.src = e.target.result;
@@ -586,6 +617,141 @@
         reader.onerror = () => reject(new Error('Could not load image file.'));
         reader.readAsDataURL(file);
       });
+    }
+
+    /* ==================== CARETAKER LINK GENERATOR ==================== */
+
+    function buildCaretakerLink() {
+      const base = window.location.href.split('?')[0].replace(/index\.html$/i, '').replace(/[^/]*$/, '');
+      return base + 'dropper.html?api=' + encodeURIComponent(STATE.apiUrl);
+    }
+
+    function updateCaretakerLinks() {
+      const link = buildCaretakerLink();
+      const msg = 'AM19 Meter Photo Drop Link:\n' + link + '\n\nTap the link and enter your 4-digit PIN to upload electricity meter photos.';
+      document.getElementById('waCaretakerLink').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    }
+
+    async function copyCaretakerLink() {
+      const link = buildCaretakerLink();
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast('Caretaker Dropper link copied! Share with your 4-digit PIN.', false);
+      } catch (e) {
+        prompt('Copy this Caretaker link:', link);
+      }
+    }
+
+    /* ==================== PDF ASSET OPTIMIZER & FOLDER ORGANIZER ==================== */
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not load ' + src));
+        img.src = src;
+      });
+    }
+
+    async function optimizeLogoForPdf() {
+      const btn = document.getElementById('optLogoBtn');
+      btn.disabled = true;
+      btn.textContent = 'Compressing logo & saving...';
+      try {
+        let img;
+        try { img = await loadImg('logo.png'); }
+        catch (e) { img = await loadImg('logo.jpeg'); }
+
+        const targetW = 180;
+        const scale = Math.min(1, targetW / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0c5c2b';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const b64 = canvas.toDataURL('image/jpeg', 0.80);
+
+        const res = await callApi('admin_save_pdf_logo', { imageBase64: b64 });
+        showToast(res.message + ' Next PDF will be ~45 KB!', false);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '1. Shrink Logo for Tiny PDFs (Auto from logo.png)';
+      }
+    }
+
+    async function optimizeQrForPdf() {
+      const file = document.getElementById('optQrFile').files[0];
+      if (!file) return showToast('Pick your Payment QR image file first.', true);
+      const btn = document.getElementById('optQrBtn');
+      btn.disabled = true;
+      btn.textContent = 'Compressing QR & saving...';
+      try {
+        const b64 = await compressImage(file, 360, 0.78);
+        const res = await callApi('admin_save_pdf_qr', { imageBase64: b64 });
+        document.getElementById('optQrFile').value = '';
+        showToast(res.message, false);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Upload & Shrink QR for PDFs';
+      }
+    }
+
+    async function downloadCompactIcon() {
+      try {
+        let img;
+        try { img = await loadImg('logo.png'); }
+        catch (e) { img = await loadImg('logo.jpeg'); }
+
+        const size = 180;
+        const pad = 18;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0c5c2b';
+        ctx.fillRect(0, 0, size, size);
+
+        const maxDim = size - pad * 2;
+        const scale = Math.min(maxDim / img.width, maxDim / img.height);
+        const dw = Math.round(img.width * scale);
+        const dh = Math.round(img.height * scale);
+        ctx.drawImage(img, Math.round((size - dw) / 2), Math.round((size - dh) / 2), dw, dh);
+
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'icon.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Downloaded compact 180×180 icon.png (upload to GitHub).', false);
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function organizeFoldersNow() {
+      const btn = document.getElementById('orgFoldersBtn');
+      btn.disabled = true;
+      btn.textContent = 'Organizing...';
+      try {
+        const res = await callApi('admin_organize_folders', {});
+        showToast(res.message, false);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Organize Drive Folders';
+      }
     }
 
     /* ==================== AUTH & BOOTSTRAP ==================== */
@@ -613,6 +779,7 @@
           } catch (e) {}
         }
         applyBootstrap(data);
+        updateCaretakerLinks();
         document.getElementById('authView').classList.add('hidden');
         document.getElementById('appView').classList.remove('hidden');
         document.getElementById('topActions').classList.remove('hidden');
@@ -1127,8 +1294,10 @@
       STATE.lastStatement = res;
       document.getElementById('stmtTitle').textContent = res.isRevised ? 'Revised PDFs Ready' : 'Dual PDFs Ready';
       document.getElementById('extPayeeLbl').textContent = res.externalPayeeName || 'Abhey Mehta';
-      document.getElementById('extFileName').textContent = res.externalPdfFileName || 'Statement.pdf';
-      document.getElementById('intFileName').textContent = res.internalPdfFileName || 'AM19_Internal_Statement.pdf';
+      document.getElementById('extFileName').textContent =
+        (res.externalPdfFileName || 'Statement.pdf') + (res.externalPdfSizeKb ? ' (' + res.externalPdfSizeKb + ' KB)' : '');
+      document.getElementById('intFileName').textContent =
+        (res.internalPdfFileName || 'AM19_Internal_Statement.pdf') + (res.internalPdfSizeKb ? ' (' + res.internalPdfSizeKb + ' KB)' : '');
 
       const elecPeriodTag = res.elecPeriodLabel ? ' (' + esc(res.elecPeriodLabel) + ')' : '';
       const detailsHtml = `
