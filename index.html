@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>AM19 Suites Admin</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AM19 Admin" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+  <style>
+    :root {
+      --brand: #0c5c2b;
+      --brand-dark: #084520;
+      --brand-soft: #ecfdf5;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 44px; }
+
+    /* Centered Branded Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--brand); color: #fff;
+      padding: 12px 12px;
+      display: grid; grid-template-columns: 76px 1fr 76px; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+    }
+    .brand-center {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-width: 0; text-align: center;
+    }
+    .brand-logo {
+      height: 44px; width: auto; max-width: 68px; object-fit: contain;
+      border-radius: 8px; flex-shrink: 0;
+    }
+    .brand-text { text-align: left; min-width: 0; }
+    .brand-text h1 {
+      margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .brand-text small {
+      display: block; font-size: 11px; color: #bbf7d0; margin-top: 2px;
+      white-space: nowrap;
+    }
+    .top-actions {
+      display: flex; gap: 5px; justify-content: flex-end; align-items: center;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      padding: 7px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn:active { background: rgba(255,255,255,0.3); }
+
+    @media (max-width: 380px) {
+      .topbar { grid-template-columns: 58px 1fr 58px; padding: 10px 8px; }
+      .brand-logo { height: 38px; }
+      .brand-text h1 { font-size: 14.5px; }
+      .icon-btn { padding: 6px 6px; font-size: 10.5px; }
+    }
+
+    /* Main Container */
+    .wrap { max-width: 540px; margin: 14px auto; padding: 0 12px; }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #e5e7eb; padding: 4px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: #374151;
+      padding: 10px 6px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .tab-btn.active { background: #fff; color: var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .badge {
+      background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 1px 6px; border-radius: 99px; min-width: 18px; text-align: center;
+    }
+    .badge.warn { background: var(--warn); }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card); border-radius: 14px; padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 12px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin: 11px 0 5px; }
+    input, select, textarea {
+      width: 100%; max-width: 100%; min-width: 0;
+      padding: 11px 12px; border: 1px solid #d1d5db;
+      border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
+    }
+    input[type="date"], input[type="month"] {
+      -webkit-appearance: none; appearance: none;
+      padding: 10px 8px; font-size: 14px; min-height: 43px;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #86efac; border-color: var(--brand); }
+    .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .row2 > div { min-width: 0; }
+    .inline-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+    .inline-row input { flex: 1; min-width: 0; }
+
+    /* Buttons */
+    .btn {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:active { background: var(--brand-dark); }
+    .btn-secondary { background: #eef2f6; color: #1f2937; border: 1px solid #d1d5db; }
+    .btn-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 8px; width: auto; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
+
+    /* Info Strip & Live Estimate */
+    .info-strip {
+      background: var(--brand-soft); border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: 10px 12px; font-size: 12px; color: #14532d; margin-top: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .info-strip strong { display: block; font-size: 13px; color: #052e16; }
+
+    .sankranti-bar {
+      background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sankranti-bar strong { display: block; font-size: 13px; color: #1e3a8a; }
+    .sankranti-bar small { display: block; font-size: 11.5px; color: #3b82f6; margin-top: 2px; }
+
+    .preview-box {
+      background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px;
+      padding: 11px 12px; margin-top: 12px; font-size: 13px;
+    }
+    .preview-line { display: flex; justify-content: space-between; margin: 3px 0; }
+    .preview-total {
+      border-top: 1px solid #cbd5e1; margin-top: 6px; padding-top: 6px;
+      font-weight: 700; color: var(--brand); font-size: 15px;
+    }
+
+    /* Pills & Alerts */
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .pill-pending { background: #fee2e2; color: #991b1b; }
+    .pill-partial { background: #fef3c7; color: #92400e; }
+    .pill-paid { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #ffedd5; color: #9a3412; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      max-width: 92vw; width: 420px; padding: 12px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .toast.ok { background: #14532d; color: #fff; }
+    .toast.err { background: #991b1b; color: #fff; }
+
+    .ocr-warn {
+      background: var(--warn-soft); border: 1px solid #fde68a; color: var(--warn);
+      border-radius: 8px; padding: 8px 10px; font-size: 12px; margin-top: 8px;
+    }
+
+    details { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: #fafafa; }
+    summary { font-size: 13px; font-weight: 600; color: #374151; cursor: pointer; }
+
+    .check-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 12px;
+      font-size: 13px; color: #374151;
+    }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.58);
+      z-index: 50; display: flex; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal {
+      background: #fff; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      border-radius: 16px; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-hdr h3 { margin: 0; font-size: 16px; color: var(--brand); }
+    .close-x { background: #f3f4f6; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+
+    .internal-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .section-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+    .caption-box {
+      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; background: #f8fafc; border: 1px solid #d1d5db;
+      border-radius: 10px; padding: 10px; min-height: 175px; color: #111827;
+    }
+
+    .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 14px; }
+    .hidden { display: none !important; }
+    .photo-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+    .photo-links a {
+      font-size: 12px; font-weight: 600; color: var(--brand);
+      background: var(--brand-soft); padding: 6px 10px; border-radius: 8px; text-decoration: none;
+    }
+    .auth-logo-wrap { text-align: center; margin-bottom: 10px; }
+    .auth-logo-wrap img { height: 74px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div></div>
+    <div class="brand-center">
+      <img src="logo.jpeg" alt="AM19 Suites" class="brand-logo" onerror="this.style.display='none'" />
+      <div class="brand-text">
+        <h1>AM19 Suites Admin</h1>
+        <small>Master Tracker · Sankranti Sync</small>
+      </div>
+    </div>
+    <div id="topActions" class="top-actions hidden">
+      <button class="icon-btn" title="Refresh" onclick="refreshAll()">↻</button>
+      <button class="icon-btn" onclick="signOut()">Lock</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <div id="authView" class="card">
+      <div class="auth-logo-wrap">
+        <img src="logo.jpeg" alt="AM19 Suites" onerror="this.style.display='none'" />
+      </div>
+      <h2 style="text-align:center;">Unlock Admin Console</h2>
+      <div class="sub" style="text-align:center;">Saved securely only on this device (nothing stored on GitHub)</div>
+
+      <label for="apiUrlInput">Apps Script Web App URL (ending in /exec)</label>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+
+      <label for="tokenInput">Admin Token</label>
+      <input id="tokenInput" type="password" placeholder="Enter ADMIN_TOKEN" autocomplete="current-password" />
+
+      <label class="check-row">
+        <input id="rememberCheck" type="checkbox" checked />
+        <span>Remember URL &amp; token on this device</span>
+      </label>
+      <button id="unlockBtn" class="btn btn-primary" style="margin-top:14px;" onclick="unlock()">Unlock Admin</button>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="appView" class="hidden">
+      <div class="tabs">
+        <button id="tab-meter" class="tab-btn active" onclick="switchTab('meter')">Log Meter</button>
+        <button id="tab-approvals" class="tab-btn" onclick="switchTab('approvals')">
+          Approvals <span id="badgePending" class="badge hidden">0</span>
+        </button>
+        <button id="tab-bills" class="tab-btn" onclick="switchTab('bills')">
+          Bills <span id="badgeUnpaid" class="badge warn hidden">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: LOG METER -->
+      <div id="view-meter">
+        <div class="card">
+          <h2>Log Meter Reading</h2>
+          <div class="sub">Snap camera, pick WhatsApp/Gallery photo, or type manually</div>
+
+          <label for="mProp">Property</label>
+          <select id="mProp" onchange="onPropertyChange()"></select>
+
+          <div id="propInfo" class="info-strip"></div>
+
+          <div class="row2">
+            <div>
+              <label for="mBillMonth">Billing Month</label>
+              <input id="mBillMonth" type="month" />
+            </div>
+            <div>
+              <label for="mReadingDate">Reading Date</label>
+              <input id="mReadingDate" type="date" />
+            </div>
+          </div>
+
+          <label for="mMainFile">Main / Sub Electricity Meter Photo (Optional)</label>
+          <input id="mMainFile" type="file" accept="image/*" />
+
+          <div id="mSubPhotoWrap" class="hidden">
+            <label for="mSubFile">Side Sub-Meter Photo (Optional)</label>
+            <input id="mSubFile" type="file" accept="image/*" />
+          </div>
+
+          <button id="ocrBtn" class="btn btn-secondary" style="margin-top:10px;" onclick="runOcr()">
+            Read Photo(s) with Gemini AI
+          </button>
+          <div id="ocrNoteBox" class="ocr-warn hidden"></div>
+
+          <div class="row2">
+            <div>
+              <label for="mNewMain">New Main Reading (kWh)</label>
+              <input id="mNewMain" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 14025.4" oninput="updateLiveEstimate()" />
+            </div>
+            <div id="mSubInputWrap" class="hidden">
+              <label for="mNewSub">New Side Reading (kWh)</label>
+              <div class="inline-row">
+                <input id="mNewSub" type="number" step="0.1" inputmode="decimal" placeholder="Side kWh" oninput="updateLiveEstimate()" />
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPrevSub()">Same</button>
+              </div>
+            </div>
+          </div>
+
+          <details>
+            <summary>Optional: Adjustments, Service Charge Override, Meter Reset</summary>
+            <div class="row2">
+              <div>
+                <label for="mAdj">Adjustment (₹, +/-)</label>
+                <input id="mAdj" type="number" step="0.01" inputmode="decimal" placeholder="0" oninput="updateLiveEstimate()" />
+              </div>
+              <div>
+                <label for="mSvcOverride">Service Charge Override (₹)</label>
+                <input id="mSvcOverride" type="number" step="1" inputmode="decimal" placeholder="Default" oninput="updateLiveEstimate()" />
+              </div>
+            </div>
+            <label for="mAdjNote">Adjustment Note</label>
+            <input id="mAdjNote" type="text" placeholder="e.g., Plumber repair / Pending ward dues" />
+            <div class="row2">
+              <div>
+                <label for="mReset">Meter Reset?</label>
+                <select id="mReset" onchange="updateLiveEstimate()">
+                  <option value="NO">NO (Normal)</option>
+                  <option value="YES">YES (New Meter)</option>
+                </select>
+              </div>
+              <div>
+                <label for="mRemarks">Remarks</label>
+                <input id="mRemarks" type="text" placeholder="Optional note" />
+              </div>
+            </div>
+          </details>
+
+          <div id="liveEstimate" class="preview-box hidden"></div>
+
+          <button id="saveMeterBtn" class="btn btn-primary" style="margin-top:14px;" onclick="saveMeterReading()">
+            Save Reading &amp; Generate Statement
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: CARETAKER APPROVALS -->
+      <div id="view-approvals" class="hidden">
+        <div id="approvalsList"></div>
+      </div>
+
+      <!-- TAB 3: BILLS, SANKRANTI SYNC & EXPIRING LEASES -->
+      <div id="view-bills" class="hidden">
+        <div class="sankranti-bar">
+          <div>
+            <strong>Sankranti Happiness Tasks (TREASURY)</strong>
+            <small id="sankrantiStatusText">Checking connection...</small>
+          </div>
+          <button id="syncSankrantiBtn" class="btn btn-blue btn-sm" onclick="syncSankrantiNow()">Sync Now</button>
+        </div>
+
+        <div class="card">
+          <h3>Unpaid &amp; Partial Bills</h3>
+          <div class="sub">Marking a bill Paid auto-completes its task in Sankranti</div>
+          <div id="unpaidList"></div>
+        </div>
+
+        <div id="expiringCard" class="card hidden">
+          <h3>Expiring Leases (&le; 60 Days)</h3>
+          <div id="expiringList"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Bills (Reissue / Adjust)</h3>
+          <div class="sub">Re-open or adjust any recent statement</div>
+          <div id="recentList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STATEMENT MODAL ==================== -->
+  <div id="stmtModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3 id="stmtTitle">Statement Ready</h3>
+        <button class="close-x" onclick="closeModal('stmtModal')">Close</button>
+      </div>
+
+      <!-- INTERNAL SECTION (STRICTLY FOR YOU) -->
+      <div class="internal-box">
+        <div class="section-tag" style="color:#14532d;">Internal Record (AM19 Suites — Strictly Internal)</div>
+        <div id="stmtInternalDetails" style="font-size:12.5px; line-height:1.55; color:#1f2937;"></div>
+        <div id="stmtPhotoLinks" class="photo-links"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadPdf()">Download Internal PDF</button>
+          <a id="stmtDriveLink" class="btn btn-secondary btn-sm" style="width:100%;" target="_blank" rel="noopener">Open PDF in Drive</a>
+        </div>
+        <button id="stmtShareBtn" class="btn btn-secondary btn-sm hidden" style="width:100%; margin-top:6px;" onclick="sharePdfFile()">
+          Share Internal PDF
+        </button>
+      </div>
+
+      <!-- TENANT MESSAGE SECTION (CLEAN — NO AM19 SUITES / NO BANK OR UPI) -->
+      <div class="section-tag" style="color:#166534;">Tenant Message (Clean · Send QR/UPI Manually Later)</div>
+      <textarea id="stmtCaption" class="caption-box" oninput="syncWaLink()"></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyCaption()">Copy Tenant Text</button>
+        <a id="stmtWaLink" class="btn btn-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MARK PAID MODAL ==================== -->
+  <div id="paidModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3>Mark Payment Received</h3>
+        <button class="close-x" onclick="closeModal('paidModal')">Close</button>
+      </div>
+      <div id="paidSummary" class="info-strip" style="margin-top:0;"></div>
+      <input id="paidBillId" type="hidden" />
+
+      <div class="row2">
+        <div>
+          <label for="paidDate">Payment Date</label>
+          <input id="paidDate" type="date" />
+        </div>
+        <div>
+          <label for="paidAmount">Amount Received (₹)</label>
+          <input id="paidAmount" type="number" step="0.01" inputmode="decimal" />
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input id="paidAdditive" type="checkbox" checked />
+        <span>Add to already-paid amount (safe for split payments)</span>
+      </label>
+
+      <label for="paidReceiptFile">Payment Screenshot / Receipt (Optional)</label>
+      <input id="paidReceiptFile" type="file" accept="image/*" />
+
+      <button id="confirmPaidBtn" class="btn btn-primary" style="margin-top:14px;" onclick="submitMarkPaid()">
+        Save Payment
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ADJUST & REISSUE MODAL ==================== -->
+  <div id="adjModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3>Adjust &amp; Reissue Statement</h3>
+        <button class="close-x" onclick="closeModal('adjModal')">Close</button>
+      </div>
+      <div id="adjSummary" class="sub"></div>
+      <input id="adjBillId" type="hidden" />
+
+      <label for="adjAmount">Additional Adjustment (₹, positive or negative)</label>
+      <input id="adjAmount" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 450 or -200" />
+
+      <label for="adjNotes">Adjustment Description</label>
+      <input id="adjNotes" type="text" placeholder="e.g., Plumber visit / AC gas refill" />
+
+      <button id="confirmAdjBtn" class="btn btn-primary" style="margin-top:14px;" onclick="submitAdjust()">
+        Update Ledger &amp; Generate Revised Statement
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_TOKEN_KEY = 'am19_admin_token_v4';
+    const STORAGE_URL_KEY = 'am19_api_url_v4';
+    const STATE = {
+      apiUrl: '',
+      token: '',
+      properties: [],
+      pending: [],
+      unpaid: [],
+      recentBills: [],
+      expiring: [],
+      sankranti: { connected: false, openCount: 0, error: '' },
+      lastStatement: null
+    };
+
+    /* ==================== INIT & API BRIDGE ==================== */
+
+    function todayISO() {
+      const d = new Date();
+      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    async function callApi(action, payload) {
+      const url = (payload && payload._overrideUrl) || STATE.apiUrl;
+      const token = (payload && payload._overrideToken) || STATE.token;
+      const body = Object.assign({}, payload || {}, { action: action, token: token });
+      delete body._overrideUrl;
+      delete body._overrideToken;
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error('Server error (HTTP ' + res.status + ')');
+      const data = await res.json();
+      if (data && data.ok === false) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function showToast(msg, isErr) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + (isErr ? 'err' : 'ok');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
+
+    function fmtINR(n) {
+      return Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1400;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = () => reject(new Error('Could not read image file.'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Could not load image file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==================== AUTH & BOOTSTRAP ==================== */
+
+    async function unlock(autoUrl, autoToken) {
+      const btn = document.getElementById('unlockBtn');
+      const url = (autoUrl !== undefined ? autoUrl : document.getElementById('apiUrlInput').value).trim().split('?')[0];
+      const token = (autoToken !== undefined ? autoToken : document.getElementById('tokenInput').value).trim();
+
+      if (!url || !url.includes('script.google.com')) {
+        return showToast('Paste your Apps Script Web App URL (ending in /exec).', true);
+      }
+      if (!token) return showToast('Please enter your ADMIN_TOKEN.', true);
+
+      btn.disabled = true;
+      btn.textContent = 'Connecting to Master Tracker...';
+      try {
+        const data = await callApi('admin_bootstrap', { _overrideUrl: url, _overrideToken: token });
+        STATE.apiUrl = url;
+        STATE.token = token;
+        if (document.getElementById('rememberCheck').checked) {
+          try {
+            localStorage.setItem(STORAGE_URL_KEY, url);
+            localStorage.setItem(STORAGE_TOKEN_KEY, token);
+          } catch (e) {}
+        }
+        applyBootstrap(data);
+        document.getElementById('authView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        document.getElementById('topActions').classList.remove('hidden');
+      } catch (e) {
+        if (autoToken) {
+          try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (err) {}
+        }
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Admin';
+      }
+    }
+
+    async function refreshAll() {
+      if (!STATE.token) return;
+      showToast('Refreshing...', false);
+      try {
+        const data = await callApi('admin_bootstrap', {});
+        applyBootstrap(data);
+        showToast('Synced with Master Sheet & Sankranti.', false);
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    function signOut() {
+      STATE.token = '';
+      try { localStorage.removeItem(STORAGE_TOKEN_KEY); } catch (e) {}
+      document.getElementById('apiUrlInput').value = STATE.apiUrl;
+      document.getElementById('tokenInput').value = '';
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('topActions').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+    }
+
+    function applyBootstrap(data) {
+      STATE.properties = data.properties || [];
+      STATE.pending = data.pending || [];
+      STATE.unpaid = data.unpaid || [];
+      STATE.recentBills = data.recentBills || [];
+      STATE.expiring = data.expiring || [];
+      STATE.sankranti = data.sankranti || { connected: false, openCount: 0, error: '' };
+
+      const bP = document.getElementById('badgePending');
+      bP.textContent = STATE.pending.length;
+      bP.classList.toggle('hidden', STATE.pending.length === 0);
+
+      const bU = document.getElementById('badgeUnpaid');
+      bU.textContent = STATE.unpaid.length;
+      bU.classList.toggle('hidden', STATE.unpaid.length === 0);
+
+      const prevSel = document.getElementById('mProp').value;
+      const sel = document.getElementById('mProp');
+      sel.innerHTML = STATE.properties.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('');
+      if (prevSel && STATE.properties.some(p => p.id === prevSel)) sel.value = prevSel;
+
+      if (!document.getElementById('mReadingDate').value) {
+        document.getElementById('mReadingDate').value = todayISO();
+      }
+
+      const skTxt = document.getElementById('sankrantiStatusText');
+      if (STATE.sankranti.connected) {
+        skTxt.textContent = 'Connected · ' + STATE.sankranti.openCount + ' open AM19Suites task(s)';
+      } else {
+        skTxt.textContent = STATE.sankranti.error || 'Not connected (set SANKRANTI_SHEET_ID)';
+      }
+
+      onPropertyChange();
+      renderApprovals();
+      renderBills();
+    }
+
+    function switchTab(name) {
+      ['meter', 'approvals', 'bills'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
+      });
+    }
+
+    /* ==================== SANKRANTI MANUAL SYNC ==================== */
+
+    async function syncSankrantiNow() {
+      const btn = document.getElementById('syncSankrantiBtn');
+      btn.disabled = true;
+      btn.textContent = 'Syncing...';
+      try {
+        const res = await callApi('admin_sync_sankranti', {});
+        showToast(res.message || 'Synced to Sankranti!', false);
+        const fresh = await callApi('admin_bootstrap', {});
+        applyBootstrap(fresh);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sync Now';
+      }
+    }
+
+    /* ==================== TAB 1: LOG METER ==================== */
+
+    function currentProp() {
+      const id = document.getElementById('mProp').value;
+      return STATE.properties.find(p => p.id === id) || null;
+    }
+
+    function onPropertyChange() {
+      const p = currentProp();
+      if (!p) return;
+      const isDual = p.meterMode === 'MAIN_MINUS_SUB';
+      document.getElementById('mSubPhotoWrap').classList.toggle('hidden', !isDual);
+      document.getElementById('mSubInputWrap').classList.toggle('hidden', !isDual);
+      document.getElementById('mBillMonth').value = p.suggestedBillMonth || '';
+      document.getElementById('ocrNoteBox').classList.add('hidden');
+      document.getElementById('mNewMain').value = '';
+      document.getElementById('mNewSub').value = '';
+
+      document.getElementById('propInfo').innerHTML = `
+        <div>Tenant<strong>${esc(p.tenantName || '—')}</strong></div>
+        <div>Rent / Rate<strong>₹${fmtINR(p.monthlyRent)} · ₹${p.rate}/u</strong></div>
+        <div>Prev Main<strong>${p.prevMain !== '' ? p.prevMain : 'None'}</strong></div>
+        <div>${isDual ? 'Prev Side Sub-Meter' : 'Default Service'}<strong>${isDual ? (p.prevSub !== '' ? p.prevSub : 'None') : '₹' + fmtINR(p.defaultServiceCharge)}</strong></div>
+      `;
+      updateLiveEstimate();
+    }
+
+    function copyPrevSub() {
+      const p = currentProp();
+      if (p && p.prevSub !== '') {
+        document.getElementById('mNewSub').value = p.prevSub;
+        updateLiveEstimate();
+      }
+    }
+
+    function updateLiveEstimate() {
+      const p = currentProp();
+      const box = document.getElementById('liveEstimate');
+      const mainRaw = document.getElementById('mNewMain').value;
+      if (!p || mainRaw === '') { box.classList.add('hidden'); return; }
+
+      const newMain = Number(mainRaw);
+      const prevMain = p.prevMain !== '' ? Number(p.prevMain) : newMain;
+      const isReset = document.getElementById('mReset').value === 'YES';
+      const mainUnits = isReset ? newMain : Math.max(0, newMain - prevMain);
+
+      let subUnits = 0;
+      if (p.meterMode === 'MAIN_MINUS_SUB') {
+        const subRaw = document.getElementById('mNewSub').value;
+        if (subRaw !== '' && p.prevSub !== '') {
+          subUnits = Math.max(0, Number(subRaw) - Number(p.prevSub));
+        }
+      }
+      const netUnits = Math.round(Math.max(0, p.meterMode === 'MAIN_MINUS_SUB' ? (mainUnits - subUnits) : mainUnits) * 100) / 100;
+      const elec = Math.round(netUnits * p.rate * 100) / 100;
+      const svcRaw = document.getElementById('mSvcOverride').value;
+      const svc = svcRaw !== '' ? Number(svcRaw) : p.defaultServiceCharge;
+      const adj = Number(document.getElementById('mAdj').value) || 0;
+      const total = p.monthlyRent + elec + svc + adj;
+
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="preview-line"><span>Base Rent</span><span>₹${fmtINR(p.monthlyRent)}</span></div>
+        <div class="preview-line"><span>Electricity (${netUnits} u @ ₹${p.rate})</span><span>₹${fmtINR(elec)}</span></div>
+        ${svc > 0 ? `<div class="preview-line"><span>Service Charges</span><span>₹${fmtINR(svc)}</span></div>` : ''}
+        ${adj !== 0 ? `<div class="preview-line"><span>Adjustment</span><span>₹${fmtINR(adj)}</span></div>` : ''}
+        <div class="preview-line preview-total"><span>Estimated Total</span><span>₹${fmtINR(total)}</span></div>
+      `;
+    }
+
+    async function runOcr() {
+      const p = currentProp();
+      const mainFile = document.getElementById('mMainFile').files[0];
+      const subFile = document.getElementById('mSubFile').files[0];
+      if (!mainFile && !subFile) return showToast('Attach at least one meter photo first.', true);
+
+      const btn = document.getElementById('ocrBtn');
+      const noteBox = document.getElementById('ocrNoteBox');
+      btn.disabled = true;
+      btn.textContent = 'Reading meter with Gemini AI...';
+      noteBox.classList.add('hidden');
+      try {
+        const [mainB64, subB64] = await Promise.all([compressImage(mainFile), compressImage(subFile)]);
+        const res = await callApi('admin_ocr', {
+          propertyId: p.id,
+          mainPhotoBase64: mainB64,
+          subPhotoBase64: subB64
+        });
+        if (res.aiMain !== null && res.aiMain !== undefined) document.getElementById('mNewMain').value = res.aiMain;
+        if (res.aiSub !== null && res.aiSub !== undefined) document.getElementById('mNewSub').value = res.aiSub;
+        if (res.note || res.aiMain === null) {
+          noteBox.textContent = 'AI Note: ' + (res.note || 'Could not read clearly — please verify/type reading.');
+          noteBox.classList.remove('hidden');
+        }
+        updateLiveEstimate();
+        showToast('AI reading filled — verify before saving.', false);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Read Photo(s) with Gemini AI';
+      }
+    }
+
+    async function saveMeterReading() {
+      const p = currentProp();
+      const newMain = document.getElementById('mNewMain').value.trim();
+      if (!p) return;
+      if (newMain === '') return showToast('Please enter the New Main Reading.', true);
+
+      const btn = document.getElementById('saveMeterBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving & generating statement...';
+      try {
+        const mainFile = document.getElementById('mMainFile').files[0];
+        const subFile = document.getElementById('mSubFile').files[0];
+        const [mainB64, subB64] = await Promise.all([compressImage(mainFile), compressImage(subFile)]);
+
+        const res = await callApi('admin_save_reading', {
+          propertyId: p.id,
+          billMonth: document.getElementById('mBillMonth').value,
+          readingDate: document.getElementById('mReadingDate').value,
+          newMain: newMain,
+          newSub: document.getElementById('mNewSub').value.trim(),
+          meterReset: document.getElementById('mReset').value,
+          adjustments: document.getElementById('mAdj').value,
+          adjustmentNotes: document.getElementById('mAdjNote').value.trim(),
+          serviceChargeOverride: document.getElementById('mSvcOverride').value.trim(),
+          remarks: document.getElementById('mRemarks').value.trim(),
+          mainPhotoBase64: mainB64,
+          subPhotoBase64: subB64
+        });
+
+        document.getElementById('mMainFile').value = '';
+        document.getElementById('mSubFile').value = '';
+        document.getElementById('mNewMain').value = '';
+        document.getElementById('mNewSub').value = '';
+        document.getElementById('mAdj').value = '';
+        document.getElementById('mAdjNote').value = '';
+        document.getElementById('mSvcOverride').value = '';
+        document.getElementById('mRemarks').value = '';
+        document.getElementById('mReset').value = 'NO';
+        document.getElementById('liveEstimate').classList.add('hidden');
+
+        openStatementModal(res);
+        callApi('admin_bootstrap', {}).then(applyBootstrap).catch(() => {});
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Reading & Generate Statement';
+      }
+    }
+
+    /* ==================== TAB 2: CARETAKER APPROVALS ==================== */
+
+    function renderApprovals() {
+      const container = document.getElementById('approvalsList');
+      if (!STATE.pending.length) {
+        container.innerHTML = '<div class="card empty">No pending caretaker meter drops. All clear!</div>';
+        return;
+      }
+      container.innerHTML = STATE.pending.map((d, idx) => {
+        const isDual = d.meterMode === 'MAIN_MINUS_SUB';
+        const ocrMissed = d.aiMain === '' || d.aiMain === null;
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+              <div>
+                <h3>${esc(d.propertyName)}</h3>
+                <div class="sub" style="margin-bottom:4px;">
+                  ${esc(d.billMonth)} · Read on ${esc(d.readingDate)} · By ${esc(d.submittedBy)}
+                </div>
+              </div>
+              <span class="pill pill-partial">Pending</span>
+            </div>
+
+            <div class="photo-links">
+              ${d.mainPhotoUrl ? `<a href="${esc(d.mainPhotoUrl)}" target="_blank" rel="noopener">View Main Photo</a>` : ''}
+              ${d.subPhotoUrl ? `<a href="${esc(d.subPhotoUrl)}" target="_blank" rel="noopener">View Side Photo</a>` : ''}
+            </div>
+            ${d.notes ? `<div class="sub" style="margin-top:6px;">Notes: ${esc(d.notes)}</div>` : ''}
+            ${ocrMissed ? `<div class="ocr-warn">Gemini OCR could not read this photo clearly — please open the photo and type the exact reading below.</div>` : ''}
+
+            <div class="row2">
+              <div>
+                <label>Verified Main (Prev: ${d.prevMain !== '' ? d.prevMain : '—'})</label>
+                <input id="app-main-${idx}" type="number" step="0.1" inputmode="decimal" value="${d.aiMain !== '' ? d.aiMain : ''}" placeholder="Enter kWh" />
+              </div>
+              ${isDual ? `
+              <div>
+                <label>Verified Side (Prev: ${d.prevSub !== '' ? d.prevSub : '—'})</label>
+                <input id="app-sub-${idx}" type="number" step="0.1" inputmode="decimal" value="${d.aiSub !== '' ? d.aiSub : (d.prevSub !== '' ? d.prevSub : '')}" placeholder="Side kWh" />
+              </div>` : ''}
+            </div>
+
+            <div class="row2">
+              <div>
+                <label>Adjustment ₹ (Optional)</label>
+                <input id="app-adj-${idx}" type="number" step="0.01" inputmode="decimal" placeholder="0" />
+              </div>
+              <div>
+                <label>Adjustment Note</label>
+                <input id="app-adjnote-${idx}" type="text" placeholder="Optional" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="app-ok-${idx}" class="btn btn-primary" onclick="approveDrop(${idx})">Approve &amp; Bill</button>
+              <button id="app-rej-${idx}" class="btn btn-danger" onclick="rejectDrop(${idx})">Reject</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function approveDrop(idx) {
+      const d = STATE.pending[idx];
+      const mainVal = document.getElementById('app-main-' + idx).value.trim();
+      if (mainVal === '') return showToast('Enter the verified Main meter reading first.', true);
+      const subEl = document.getElementById('app-sub-' + idx);
+      const btn = document.getElementById('app-ok-' + idx);
+      btn.disabled = true;
+      btn.textContent = 'Approving...';
+      try {
+        const res = await callApi('admin_approve_pending', {
+          dropId: d.dropId,
+          newMain: mainVal,
+          newSub: subEl ? subEl.value.trim() : '',
+          adjustments: document.getElementById('app-adj-' + idx).value,
+          adjustmentNotes: document.getElementById('app-adjnote-' + idx).value.trim()
+        });
+        openStatementModal(res);
+        const fresh = await callApi('admin_bootstrap', {});
+        applyBootstrap(fresh);
+      } catch (e) {
+        showToast(e.message, true);
+        btn.disabled = false;
+        btn.textContent = 'Approve & Bill';
+      }
+    }
+
+    async function rejectDrop(idx) {
+      const d = STATE.pending[idx];
+      if (!confirm('Reject meter drop ' + d.dropId + ' for ' + d.propertyName + '?')) return;
+      const btn = document.getElementById('app-rej-' + idx);
+      btn.disabled = true;
+      btn.textContent = 'Rejecting...';
+      try {
+        await callApi('admin_reject_pending', { dropId: d.dropId });
+        showToast('Drop rejected & Sankranti task closed.', false);
+        const fresh = await callApi('admin_bootstrap', {});
+        applyBootstrap(fresh);
+      } catch (e) {
+        showToast(e.message, true);
+        btn.disabled = false;
+        btn.textContent = 'Reject';
+      }
+    }
+
+    /* ==================== TAB 3: BILLS & LEASES ==================== */
+
+    function renderBills() {
+      const unpaidEl = document.getElementById('unpaidList');
+      if (!STATE.unpaid.length) {
+        unpaidEl.innerHTML = '<div class="empty" style="padding:14px;">All bills are settled!</div>';
+      } else {
+        unpaidEl.innerHTML = STATE.unpaid.map((b, idx) => `
+          <div style="border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${esc(b.propertyName)} · ${esc(b.billMonth)}</strong>
+              <span class="pill ${b.status === 'Partial' ? 'pill-partial' : 'pill-pending'}">${esc(b.status)}</span>
+            </div>
+            <div class="sub" style="margin:4px 0 6px;">${esc(b.tenantName)} · ${esc(b.billId)}</div>
+            <div style="font-size:13px;">
+              Due: <strong>₹${fmtINR(b.totalDue)}</strong> · Paid: ₹${fmtINR(b.paidAmount)} ·
+              <span style="color:var(--danger); font-weight:700;">Bal: ₹${fmtINR(b.balancePending)}</span>
+            </div>
+            <div class="btn-row-3">
+              <button class="btn btn-primary btn-sm" style="width:100%;" onclick="openPaidModal('unpaid', ${idx})">Mark Paid</button>
+              <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="openAdjModal('unpaid', ${idx})">Adjust</button>
+              <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="reissueOnly('${esc(b.billId)}')">Statement</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const expCard = document.getElementById('expiringCard');
+      const expEl = document.getElementById('expiringList');
+      if (!STATE.expiring.length) {
+        expCard.classList.add('hidden');
+      } else {
+        expCard.classList.remove('hidden');
+        expEl.innerHTML = STATE.expiring.map(x => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
+            <div><strong>${esc(x.propertyName)}</strong><div class="sub" style="margin:2px 0 0;">${esc(x.tenantName)} · ${x.daysToExpiry} days left</div></div>
+            <span class="pill pill-warn">${esc(x.alert)}</span>
+          </div>
+        `).join('');
+      }
+
+      const recEl = document.getElementById('recentList');
+      if (!STATE.recentBills.length) {
+        recEl.innerHTML = '<div class="empty" style="padding:14px;">No bills logged yet.</div>';
+      } else {
+        recEl.innerHTML = STATE.recentBills.map((b, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px;">
+            <div>
+              <strong>${esc(b.propertyName)} (${esc(b.billMonth)})</strong>
+              <div class="sub" style="margin:2px 0 0;">₹${fmtINR(b.totalDue)} · <span class="pill ${b.status === 'Paid' ? 'pill-paid' : (b.status === 'Partial' ? 'pill-partial' : 'pill-pending')}">${esc(b.status)}</span></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-secondary btn-sm" onclick="openAdjModal('recentBills', ${idx})">Adjust</button>
+              <button class="btn btn-secondary btn-sm" onclick="reissueOnly('${esc(b.billId)}')">Statement</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ==================== MODALS: PAID / ADJUST / STATEMENT ==================== */
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openPaidModal(listKey, idx) {
+      const b = STATE[listKey][idx];
+      document.getElementById('paidBillId').value = b.billId;
+      document.getElementById('paidDate').value = todayISO();
+      document.getElementById('paidAmount').value = b.balancePending > 0 ? b.balancePending : b.totalDue;
+      document.getElementById('paidAdditive').checked = true;
+      document.getElementById('paidReceiptFile').value = '';
+      document.getElementById('paidSummary').innerHTML = `
+        <div>Bill<strong>${esc(b.propertyName)} (${esc(b.billMonth)})</strong></div>
+        <div>Tenant<strong>${esc(b.tenantName)}</strong></div>
+        <div>Total Due<strong>₹${fmtINR(b.totalDue)}</strong></div>
+        <div>Already Paid / Bal<strong>₹${fmtINR(b.paidAmount)} / ₹${fmtINR(b.balancePending)}</strong></div>
+      `;
+      document.getElementById('paidModal').classList.remove('hidden');
+    }
+
+    async function submitMarkPaid() {
+      const btn = document.getElementById('confirmPaidBtn');
+      const amt = document.getElementById('paidAmount').value.trim();
+      if (!amt || Number(amt) <= 0) return showToast('Enter a valid positive amount.', true);
+
+      btn.disabled = true;
+      btn.textContent = 'Saving payment...';
+      try {
+        const recFile = document.getElementById('paidReceiptFile').files[0];
+        const recB64 = await compressImage(recFile);
+        const res = await callApi('admin_mark_paid', {
+          billId: document.getElementById('paidBillId').value,
+          paidDate: document.getElementById('paidDate').value,
+          paidAmount: Number(amt),
+          additive: document.getElementById('paidAdditive').checked,
+          receiptPhotoBase64: recB64
+        });
+        closeModal('paidModal');
+        showToast(res.message, false);
+        const fresh = await callApi('admin_bootstrap', {});
+        applyBootstrap(fresh);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Payment';
+      }
+    }
+
+    function openAdjModal(listKey, idx) {
+      const b = STATE[listKey][idx];
+      document.getElementById('adjBillId').value = b.billId;
+      document.getElementById('adjAmount').value = '';
+      document.getElementById('adjNotes').value = '';
+      document.getElementById('adjSummary').textContent = b.propertyName + ' (' + b.billMonth + ') · Current Total: ₹' + fmtINR(b.totalDue);
+      document.getElementById('adjModal').classList.remove('hidden');
+    }
+
+    async function submitAdjust() {
+      const btn = document.getElementById('confirmAdjBtn');
+      btn.disabled = true;
+      btn.textContent = 'Updating & generating statement...';
+      try {
+        const res = await callApi('admin_adjust_and_reissue', {
+          billId: document.getElementById('adjBillId').value,
+          adjustments: Number(document.getElementById('adjAmount').value) || 0,
+          adjustmentNotes: document.getElementById('adjNotes').value.trim()
+        });
+        closeModal('adjModal');
+        openStatementModal(res);
+        callApi('admin_bootstrap', {}).then(applyBootstrap).catch(() => {});
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Ledger & Generate Revised Statement';
+      }
+    }
+
+    async function reissueOnly(billId) {
+      showToast('Generating Statement...', false);
+      try {
+        const res = await callApi('admin_regenerate_statement', { billId: billId });
+        openStatementModal(res);
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    function syncWaLink() {
+      const text = document.getElementById('stmtCaption').value;
+      document.getElementById('stmtWaLink').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    }
+
+    function openStatementModal(res) {
+      STATE.lastStatement = res;
+      document.getElementById('stmtTitle').textContent = res.isRevised ? 'Revised Statement Ready' : 'Statement Ready';
+
+      const detailsHtml = `
+        <div><strong>Property:</strong> ${esc(res.propertyName || res.billId)} (${esc(res.propertyId || '')})</div>
+        <div><strong>Tenant:</strong> ${esc(res.tenantName || '—')} · <strong>Period:</strong> ${esc(res.periodLabel || res.billMonth || '')}</div>
+        <div><strong>Bill ID:</strong> ${esc(res.billId)} · <strong>Due:</strong> ${esc(res.dueDate || '—')}</div>
+        <div style="border-top:1px dashed #cbd5e1; margin:6px 0; padding-top:6px;">
+          <div><strong>Base Rent:</strong> ₹${fmtINR(res.baseRent)}</div>
+          <div><strong>Electricity:</strong> ₹${fmtINR(res.elecAmount)} <span style="color:#4b5563;">(${esc(res.meterDetailLine || (res.netUnits + ' units'))})</span></div>
+          ${Number(res.svcCharges) > 0 ? `<div><strong>Service Charges:</strong> ₹${fmtINR(res.svcCharges)} ${res.serviceRules ? '<span style="color:#4b5563;">(' + esc(res.serviceRules) + ')</span>' : ''}</div>` : ''}
+          ${Number(res.adjustments) !== 0 ? `<div><strong>Adjustments:</strong> ₹${fmtINR(res.adjustments)} ${res.adjNotes ? '<span style="color:#4b5563;">(' + esc(res.adjNotes) + ')</span>' : ''}</div>` : ''}
+          <div style="margin-top:4px; color:#14532d; font-weight:700;">Total Payable: ₹${fmtINR(res.totalDue)}</div>
+        </div>
+        ${(res.paymentUpiId || res.paymentBankDetails) ? `
+        <div style="border-top:1px dashed #cbd5e1; margin-top:6px; padding-top:6px; font-size:11.5px; color:#4b5563;">
+          ${res.paymentAccountName ? `<div><strong>Payee:</strong> ${esc(res.paymentAccountName)}</div>` : ''}
+          ${res.paymentUpiId ? `<div><strong>UPI (Manual Send):</strong> ${esc(res.paymentUpiId)}</div>` : ''}
+          ${res.paymentBankDetails ? `<div><strong>Bank:</strong> ${esc(res.paymentBankDetails)}</div>` : ''}
+        </div>` : ''}
+      `;
+      document.getElementById('stmtInternalDetails').innerHTML = detailsHtml;
+
+      const photos = [];
+      if (res.mainPhotoUrl) photos.push(`<a href="${esc(res.mainPhotoUrl)}" target="_blank" rel="noopener">Main Meter Photo</a>`);
+      if (res.subPhotoUrl) photos.push(`<a href="${esc(res.subPhotoUrl)}" target="_blank" rel="noopener">Side Meter Photo</a>`);
+      document.getElementById('stmtPhotoLinks').innerHTML = photos.join('');
+
+      document.getElementById('stmtCaption').value = res.whatsappText || '';
+      syncWaLink();
+
+      const driveLink = document.getElementById('stmtDriveLink');
+      driveLink.href = res.pdfUrl || '#';
+      driveLink.classList.toggle('hidden', !res.pdfUrl);
+
+      const shareBtn = document.getElementById('stmtShareBtn');
+      shareBtn.classList.toggle('hidden', !(navigator.share && navigator.canShare));
+
+      document.getElementById('stmtModal').classList.remove('hidden');
+    }
+
+    async function copyCaption() {
+      const text = document.getElementById('stmtCaption').value;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error('fallback');
+        }
+        showToast('Tenant message copied!', false);
+      } catch (e) {
+        const ta = document.getElementById('stmtCaption');
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        showToast('Tenant message copied!', false);
+      }
+    }
+
+    function pdfBase64ToBlob(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: 'application/pdf' });
+    }
+
+    function downloadPdf() {
+      const s = STATE.lastStatement;
+      if (!s || !s.pdfBase64) return showToast('No PDF data available.', true);
+      const blob = pdfBase64ToBlob(s.pdfBase64);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = s.pdfFileName || 'AM19_Internal_Statement.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function sharePdfFile() {
+      const s = STATE.lastStatement;
+      if (!s || !s.pdfBase64) return;
+      try {
+        const file = new File([pdfBase64ToBlob(s.pdfBase64)], s.pdfFileName || 'AM19_Internal_Statement.pdf', { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: s.pdfFileName
+          });
+        } else {
+          downloadPdf();
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') showToast('Use Download Internal PDF or Open PDF in Drive.', true);
+      }
+    }
+
+    /* ==================== AUTO-UNLOCK ON LOAD ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tokenInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') unlock();
+      });
+      try {
+        const savedUrl = localStorage.getItem(STORAGE_URL_KEY);
+        const savedToken = localStorage.getItem(STORAGE_TOKEN_KEY);
+        if (savedUrl) document.getElementById('apiUrlInput').value = savedUrl;
+        if (savedUrl && savedToken) unlock(savedUrl, savedToken);
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
