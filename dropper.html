@@ -1,346 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>AM19 Suites — Meter Photo Drop</title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AM19 Meter" />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AM19 Meter Photo Drop</title>
   <style>
     :root {
-      --brand: #0c5c2b;
-      --brand-dark: #084520;
-      --brand-soft: #ecfdf5;
-      --bg: #f3f5f8;
+      --green-dark: #0c5b2a;
+      --green-hover: #094821;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --green-text: #14532d;
+      --bg: #f1f5f3;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #b91c1c;
+      --border: #d1d5db;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 36px; }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
     .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--brand); color: #fff;
-      padding: 12px 12px;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
-      min-height: 58px;
+      background: var(--green-dark);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
-    .topbar img { height: 34px; width: auto; object-fit: contain; display: block; }
-    .topbar h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
 
-    .wrap { max-width: 480px; margin: 16px auto; padding: 0 12px; }
+    .topbar img {
+      height: 30px;
+      width: auto;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Container */
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+      margin: 18px auto 24px;
+      padding: 0 14px;
+      flex: 1;
+    }
+
     .card {
-      background: var(--card); border-radius: 14px; padding: 18px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid var(--border);
-      margin-bottom: 12px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
-    .card h2 { margin: 0 0 4px; font-size: 17px; }
-    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
 
-    label { display: block; font-size: 12.5px; font-weight: 600; color: #374151; margin: 12px 0 5px; }
-    input, select, textarea {
-      width: 100%; max-width: 100%; padding: 12px; border: 1px solid #d1d5db;
-      border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
     }
-    input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 44px; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid #86efac; border-color: var(--brand); }
 
-    .btn {
-      width: 100%; padding: 13px 14px; border-radius: 10px; border: none;
-      font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 14px;
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-primary:active { background: var(--brand-dark); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .photo-box {
-      border: 1.5px dashed #86efac; background: #f0fdf4; border-radius: 12px;
-      padding: 12px; margin-top: 10px;
+    .field {
+      margin-bottom: 14px;
     }
-    .photo-box label { margin-top: 0; color: #0c5c2b; }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="date"] {
+      text-align: center;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green-dark);
+    }
+
+    /* Redesigned Upload Box */
+    .upload-box {
+      background: var(--green-soft);
+      border: 1.8px dashed var(--green-border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .upload-box.has-photo {
+      border-style: solid;
+      border-color: #22c55e;
+      background: #f6fef9;
+    }
+
+    .upload-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green-text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-req {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green-dark);
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-opt {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b5563;
+      background: #e5e7eb;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .upload-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .pick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pick-btn.camera {
+      background: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .pick-btn.camera:hover {
+      background: var(--green-hover);
+    }
+
+    .pick-btn.gallery {
+      background: #ffffff;
+      color: var(--green-text);
+      border-color: #86efac;
+    }
+
+    .pick-btn.gallery:hover {
+      background: #ecfdf5;
+    }
+
+    .pick-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .upload-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Preview */
+    .preview-wrap {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .preview-wrap.visible {
+      display: block;
+    }
+
     .preview-img {
-      display: block; max-width: 100%; max-height: 180px; border-radius: 8px;
-      margin-top: 8px; border: 1px solid #bbf7d0;
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #f9fafb;
+      display: block;
     }
 
-    .success-box { text-align: center; padding: 20px 10px; }
-    .check-circle {
-      width: 56px; height: 56px; border-radius: 50%; background: var(--brand-soft);
-      color: var(--brand); font-size: 30px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;
-      border: 2px solid #86efac;
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--green-text);
     }
-    .err-msg {
-      background: #fef2f2; border: 1px solid #fecaca; color: var(--danger);
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      margin-top: 12px;
+
+    .preview-status {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .hidden { display: none !important; }
-    .small-link {
-      background: none; border: none; color: var(--muted); font-size: 12px;
-      text-decoration: underline; cursor: pointer; margin-top: 10px; display: block; width: 100%;
+
+    .remove-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .app-footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 10px; }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      background: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .link-row {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: #4b5563;
+      text-decoration: underline;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Checkbox */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #374151;
+      margin: 10px 0 16px;
+    }
+
+    /* Alerts */
+    .alert {
+      display: none;
+      padding: 12px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      padding: 0 12px 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <img src="logo.png" alt="AM19 Suites" onerror="if(!this._fb){this._fb=1;this.src='logo.jpeg';}else{this.style.display='none';}" />
-    <h1>AM19 Meter Photo Drop</h1>
-  </div>
+  <header class="topbar">
+    <img src="logo.jpeg" alt="AM19 Suites" onerror="this.style.display='none'" />
+    <span class="topbar-title">AM19 Meter Photo Drop</span>
+  </header>
 
-  <div class="wrap">
-    <!-- STEP 1: PIN ENTRY -->
-    <div id="pinCard" class="card">
-      <h2>Enter Caretaker PIN</h2>
-      <div class="sub">Upload electricity meter photos directly for approval.</div>
+  <main class="wrap">
+    <!-- PIN Unlock Screen -->
+    <section id="lockCard" class="card">
+      <h1>Caretaker Access</h1>
+      <p class="subtitle">Enter your 4-digit PIN to submit electricity meter readings.</p>
 
-      <div id="manualApiWrap" class="hidden">
-        <label for="apiInput">Connection Link (ask Admin for setup link)</label>
-        <input id="apiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div id="lockAlert" class="alert"></div>
+
+      <div id="apiUrlWrap" class="field hidden">
+        <label class="field-label" for="apiUrlInput">Apps Script Web App URL</label>
+        <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
 
-      <label for="pinInput">4-Digit PIN</label>
-      <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="Enter PIN" autocomplete="one-time-code" />
-
-      <div id="pinErr" class="err-msg hidden"></div>
-      <button id="pinBtn" class="btn btn-primary" onclick="unlockDropper()">Continue</button>
-    </div>
-
-    <!-- STEP 2: UPLOAD FORM -->
-    <div id="formCard" class="card hidden">
-      <h2>Upload Meter Photo</h2>
-      <div class="sub">Take a clear photo showing all kWh digits on the display.</div>
-
-      <label for="caretakerName">Your Name</label>
-      <input id="caretakerName" type="text" placeholder="e.g. Raju / Caretaker" />
-
-      <label for="propSelect">Select Property</label>
-      <select id="propSelect" onchange="onPropChange()"></select>
-
-      <label for="readingDate">Date</label>
-      <input id="readingDate" type="date" />
-
-      <div class="photo-box">
-        <label for="mainFile">1. Main / Sub Electricity Meter Photo (Required)</label>
-        <input id="mainFile" type="file" accept="image/*" capture="environment" onchange="previewPhoto(this, 'mainPrev')" />
-        <img id="mainPrev" class="preview-img hidden" alt="Main meter preview" />
+      <div class="field">
+        <label class="field-label" for="pinInput">Caretaker PIN</label>
+        <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" placeholder="Enter PIN" />
       </div>
 
-      <div id="subPhotoBox" class="photo-box hidden">
-        <label for="subFile">2. Side Sub-Meter Photo (Optional)</label>
-        <input id="subFile" type="file" accept="image/*" capture="environment" onchange="previewPhoto(this, 'subPrev')" />
-        <img id="subPrev" class="preview-img hidden" alt="Side meter preview" />
+      <label class="check-row">
+        <input type="checkbox" id="rememberPin" checked />
+        <span>Remember PIN on this phone</span>
+      </label>
+
+      <button type="button" id="unlockBtn" class="btn-primary">Unlock Meter Drop</button>
+    </section>
+
+    <!-- Main Meter Photo Upload Screen -->
+    <section id="dropCard" class="card hidden">
+      <h1>Upload Meter Photo</h1>
+      <p class="subtitle">Take a fresh photo or upload a saved picture showing all kWh digits clearly.</p>
+
+      <div id="formAlert" class="alert"></div>
+
+      <div class="field">
+        <label class="field-label" for="caretakerName">Your Name</label>
+        <input type="text" id="caretakerName" placeholder="e.g. Raju / Caretaker" />
       </div>
 
-      <label for="notesInput">Notes (Optional)</label>
-      <input id="notesInput" type="text" placeholder="Any remarks (optional)" />
-
-      <div id="formErr" class="err-msg hidden"></div>
-      <button id="submitBtn" class="btn btn-primary" onclick="submitPhotos()">Submit Meter Photo(s)</button>
-      <button type="button" class="small-link" onclick="lockDropper()">Switch PIN / Lock</button>
-    </div>
-
-    <!-- STEP 3: THANK YOU -->
-    <div id="doneCard" class="card hidden">
-      <div class="success-box">
-        <div class="check-circle">✓</div>
-        <h2>Photo Received!</h2>
-        <div class="sub" id="doneMsg">Sent for approval. Thank you!</div>
-        <button class="btn btn-primary" onclick="resetForAnother()">Upload Another Meter Photo</button>
+      <div class="field">
+        <label class="field-label" for="propertySelect">Select Property</label>
+        <select id="propertySelect"></select>
       </div>
-    </div>
 
-    <div class="app-footer">AM19 Meter Drop · v6.1</div>
-  </div>
+      <div class="field">
+        <label class="field-label" for="readingDate">Date</label>
+        <input type="date" id="readingDate" />
+      </div>
+
+      <!-- Box 1: Main / Sub Electricity Meter -->
+      <div id="mainBox" class="upload-box">
+        <div class="upload-title">
+          <span>1. Main / Sub Electricity Meter Photo</span>
+          <span class="badge-req">Required</span>
+        </div>
+
+        <div class="upload-actions">
+          <button type="button" class="pick-btn camera" onclick="triggerInput('mainCameraInput')">
+            <span class="pick-icon">📷</span>
+            <span>Take Photo</span>
+          </button>
+          <button type="button" class="pick-btn gallery" onclick="triggerInput('mainGalleryInput')">
+            <span class="pick-icon">🖼️</span>
+            <span>Gallery / Files</span>
+          </button>
+        </div>
+
+        <div id="mainHint" class="upload-hint">Use camera for a live shot or pick a previously clicked photo</div>
+
+        <!-- Hidden Inputs: one forces camera, one opens gallery/files -->
+        <input id="mainCameraInput" class="hidden-input" type="file" accept="image/*" capture="environment" />
+        <input id="mainGalleryInput" class="hidden-input" type="file" accept="image/*" />
+
+        <div id="mainPreviewWrap" class="preview-wrap">
+          <img id="mainPreviewImg" class="preview-img" alt="Main meter preview" />
+          <div class="preview-meta">
+            <span id="mainPreviewStatus" class="preview-status">✓ Photo ready</span>
+            <button type="button" class="remove-btn" onclick="clearPhoto('main')">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 2: Side Sub-Meter (shown for dual-meter properties like Gurugram) -->
+      <div id="subBox" class="upload-box">
+        <div class="upload-title">
+          <span>2. Side Sub-Meter Photo</span>
+          <span class="badge-opt">Optional</span>
+        </div>
+
+        <div class="upload-actions">
+          <button type="button" class="pick-btn camera" onclick="triggerInput('subCameraInput')">
+            <span class="pick-icon">📷</span>
+            <span>Take Photo</span>
+          </button>
+          <button type="button" class="pick-btn gallery" onclick="triggerInput('subGalleryInput')">
+            <span class="pick-icon">🖼️</span>
+            <span>Gallery / Files</span>
+          </button>
+        </div>
+
+        <div id="subHint" class="upload-hint">Optional — tap camera or choose an existing photo</div>
+
+        <!-- Hidden Inputs -->
+        <input id="subCameraInput" class="hidden-input" type="file" accept="image/*" capture="environment" />
+        <input id="subGalleryInput" class="hidden-input" type="file" accept="image/*" />
+
+        <div id="subPreviewWrap" class="preview-wrap">
+          <img id="subPreviewImg" class="preview-img" alt="Side sub-meter preview" />
+          <div class="preview-meta">
+            <span id="subPreviewStatus" class="preview-status">✓ Photo ready</span>
+            <button type="button" class="remove-btn" onclick="clearPhoto('sub')">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="notesInput">Notes (Optional)</label>
+        <input type="text" id="notesInput" placeholder="Any remarks (optional)" />
+      </div>
+
+      <button type="button" id="submitBtn" class="btn-primary">Submit Meter Photo(s)</button>
+
+      <div class="link-row">
+        <button type="button" id="lockBtn" class="text-link">Switch PIN / Lock</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">AM19 Meter Drop · v6.2</footer>
 
   <script>
-    const API_KEY = 'am19_dropper_api_v6';
-    const NAME_KEY = 'am19_dropper_name_v6';
-    const STATE = { apiUrl: '', pin: '', properties: [] };
+    // =========================================================================
+    // CONFIGURATION (For GitHub Pages hosting):
+    // Paste your deployed Apps Script Web App URL (ending in /exec) below.
+    // If hosting inside Google Apps Script (Dropper.html), leave this empty "".
+    // =========================================================================
+    const DEFAULT_API_URL = "";
 
-    function todayISO() {
-      const d = new Date();
-      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-    }
+    const STORAGE_KEYS = {
+      url: "am19_dropper_api_url",
+      pin: "am19_dropper_pin",
+      name: "am19_dropper_name"
+    };
 
-    function showErr(id, msg) {
-      const el = document.getElementById(id);
-      if (!msg) { el.classList.add('hidden'); el.textContent = ''; }
-      else { el.classList.remove('hidden'); el.textContent = msg; }
-    }
+    const isAppsScriptEnv =
+      typeof google !== "undefined" &&
+      google.script &&
+      google.script.run;
 
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    const state = {
+      apiUrl: "",
+      pin: "",
+      properties: [],
+      mainPhotoBase64: "",
+      subPhotoBase64: ""
+    };
 
-    async function callApi(action, payload) {
-      const res = await fetch(STATE.apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({}, payload || {}, { action: action })),
-        redirect: 'follow'
+    /* ==================== INITIALIZATION ==================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      // Set today's date in local timezone
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      document.getElementById("readingDate").value = `${yyyy}-${mm}-${dd}`;
+
+      // Restore caretaker name if saved
+      const savedName = localStorage.getItem(STORAGE_KEYS.name) || "";
+      if (savedName) document.getElementById("caretakerName").value = savedName;
+
+      // Resolve API URL (only needed outside Apps Script)
+      const params = new URLSearchParams(window.location.search);
+      const urlFromQuery = (params.get("api") || "").trim();
+      const savedUrl = (
+        localStorage.getItem(STORAGE_KEYS.url) ||
+        localStorage.getItem("am19_api_url") ||
+        ""
+      ).trim();
+
+      state.apiUrl = urlFromQuery || DEFAULT_API_URL.trim() || savedUrl;
+      if (urlFromQuery) {
+        localStorage.setItem(STORAGE_KEYS.url, urlFromQuery);
+      }
+
+      if (!isAppsScriptEnv && !state.apiUrl) {
+        document.getElementById("apiUrlWrap").classList.remove("hidden");
+      } else {
+        document.getElementById("apiUrlInput").value = state.apiUrl;
+      }
+
+      // Wire file inputs
+      ["mainCameraInput", "mainGalleryInput"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => handleFileSelect(e, "main"));
       });
-      if (!res.ok) throw new Error('Connection error (HTTP ' + res.status + ')');
-      const data = await res.json();
-      if (data && data.ok === false) throw new Error(data.error || 'Request failed');
-      return data;
+      ["subCameraInput", "subGalleryInput"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", (e) => handleFileSelect(e, "sub"));
+      });
+
+      document.getElementById("propertySelect").addEventListener("change", updateSubMeterVisibility);
+      document.getElementById("unlockBtn").addEventListener("click", handleUnlock);
+      document.getElementById("submitBtn").addEventListener("click", handleSubmit);
+      document.getElementById("lockBtn").addEventListener("click", handleLock);
+      document.getElementById("pinInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleUnlock();
+      });
+
+      // Auto-unlock if PIN was remembered
+      const savedPin = localStorage.getItem(STORAGE_KEYS.pin) || "";
+      if (savedPin && (isAppsScriptEnv || state.apiUrl)) {
+        document.getElementById("pinInput").value = savedPin;
+        handleUnlock(true);
+      }
+    });
+
+    /* ==================== FILE PICKER & COMPRESSION ==================== */
+    function triggerInput(inputId) {
+      const el = document.getElementById(inputId);
+      el.value = ""; // Reset so re-picking the same image always fires 'change'
+      el.click();
     }
 
-    function compressPhoto(file) {
+    async function handleFileSelect(event, slot) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      hideAlert("formAlert");
+      const statusEl = document.getElementById(slot + "PreviewStatus");
+      statusEl.textContent = "Processing photo...";
+
+      try {
+        const compressedDataUrl = await compressImageToJpeg(file, 1400, 0.82);
+        const kb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+        const sourceTag = event.target.id.includes("Camera") ? "Camera" : "Gallery";
+
+        if (slot === "main") {
+          state.mainPhotoBase64 = compressedDataUrl;
+        } else {
+          state.subPhotoBase64 = compressedDataUrl;
+        }
+
+        document.getElementById(slot + "PreviewImg").src = compressedDataUrl;
+        statusEl.textContent = `✓ ${sourceTag} photo ready (${kb} KB)`;
+        document.getElementById(slot + "PreviewWrap").classList.add("visible");
+        document.getElementById(slot + "Box").classList.add("has-photo");
+        document.getElementById(slot + "Hint").classList.add("hidden");
+      } catch (err) {
+        showAlert("formAlert", "Could not read that image. Please try another photo.", "error");
+      }
+    }
+
+    function clearPhoto(slot) {
+      if (slot === "main") {
+        state.mainPhotoBase64 = "";
+        document.getElementById("mainCameraInput").value = "";
+        document.getElementById("mainGalleryInput").value = "";
+      } else {
+        state.subPhotoBase64 = "";
+        document.getElementById("subCameraInput").value = "";
+        document.getElementById("subGalleryInput").value = "";
+      }
+      document.getElementById(slot + "PreviewImg").src = "";
+      document.getElementById(slot + "PreviewWrap").classList.remove("visible");
+      document.getElementById(slot + "Box").classList.remove("has-photo");
+      document.getElementById(slot + "Hint").classList.remove("hidden");
+    }
+
+    function compressImageToJpeg(file, maxDim, quality) {
       return new Promise((resolve, reject) => {
-        if (!file) return resolve('');
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onerror = () => reject(new Error("File read failed"));
+        reader.onload = (e) => {
           const img = new Image();
+          img.onerror = () => resolve(e.target.result); // Fallback to raw DataURL
           img.onload = () => {
-            const maxW = 1400;
-            const scale = Math.min(1, maxW / img.width);
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.width * scale);
-            c.height = Math.round(img.height * scale);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', 0.80));
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = () => reject(new Error('Could not read photo.'));
           img.src = e.target.result;
         };
-        reader.onerror = () => reject(new Error('Could not load photo.'));
         reader.readAsDataURL(file);
       });
     }
 
-    function previewPhoto(input, imgId) {
-      const img = document.getElementById(imgId);
-      const file = input.files && input.files[0];
-      if (!file) { img.classList.add('hidden'); return; }
-      img.src = URL.createObjectURL(file);
-      img.classList.remove('hidden');
-    }
-
-    async function unlockDropper() {
-      showErr('pinErr', '');
-      if (!STATE.apiUrl) {
-        const manual = document.getElementById('apiInput').value.trim().split('?')[0];
-        if (!manual || !manual.includes('script.google.com')) {
-          return showErr('pinErr', 'Please open the exact Caretaker Link shared by Admin.');
-        }
-        STATE.apiUrl = manual;
-        try { localStorage.setItem(API_KEY, manual); } catch (e) {}
-      }
-
-      const pin = document.getElementById('pinInput').value.trim();
-      if (!pin) return showErr('pinErr', 'Please enter the PIN.');
-
-      const btn = document.getElementById('pinBtn');
-      btn.disabled = true;
-      btn.textContent = 'Checking PIN...';
-      try {
-        const res = await callApi('dropper_list_properties', { pin: pin });
-        STATE.pin = pin;
-        STATE.properties = res.properties || [];
-        const sel = document.getElementById('propSelect');
-        sel.innerHTML = STATE.properties.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-        document.getElementById('readingDate').value = todayISO();
-        try {
-          const savedName = localStorage.getItem(NAME_KEY);
-          if (savedName) document.getElementById('caretakerName').value = savedName;
-        } catch (e) {}
-        onPropChange();
-        document.getElementById('pinCard').classList.add('hidden');
-        document.getElementById('formCard').classList.remove('hidden');
-      } catch (e) {
-        showErr('pinErr', e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Continue';
-      }
-    }
-
-    function onPropChange() {
-      const id = document.getElementById('propSelect').value;
-      const p = STATE.properties.find(x => x.id === id);
-      const isDual = p && p.meterMode === 'MAIN_MINUS_SUB';
-      document.getElementById('subPhotoBox').classList.toggle('hidden', !isDual);
-    }
-
-    async function submitPhotos() {
-      showErr('formErr', '');
-      const mainFile = document.getElementById('mainFile').files[0];
-      const subFile = document.getElementById('subFile').files[0];
-      if (!mainFile) return showErr('formErr', 'Please take or choose the Main Electricity Meter photo.');
-
-      const name = document.getElementById('caretakerName').value.trim() || 'Caretaker';
-      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
-
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Uploading & reading meter...';
-      try {
-        const [mainB64, subB64] = await Promise.all([compressPhoto(mainFile), compressPhoto(subFile)]);
-        const res = await callApi('dropper_submit', {
-          pin: STATE.pin,
-          propertyId: document.getElementById('propSelect').value,
-          readingDate: document.getElementById('readingDate').value || todayISO(),
-          submittedBy: name,
-          notes: document.getElementById('notesInput').value.trim(),
-          mainPhotoBase64: mainB64,
-          subPhotoBase64: subB64
+    /* ==================== BACKEND BRIDGE ==================== */
+    async function callBackend(action, payload) {
+      if (isAppsScriptEnv) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler((res) => resolve(res))
+            .withFailureHandler((err) => reject(new Error(err.message || String(err))));
+          if (action === "dropper_list_properties") {
+            runner.dropperListProperties(payload.pin);
+          } else if (action === "dropper_submit") {
+            runner.dropperSubmit(payload);
+          } else {
+            reject(new Error("Unsupported action: " + action));
+          }
         });
-        document.getElementById('doneMsg').textContent = res.message || 'Photo received and sent for approval. Thank you!';
-        document.getElementById('formCard').classList.add('hidden');
-        document.getElementById('doneCard').classList.remove('hidden');
+      }
+
+      const targetUrl = state.apiUrl || document.getElementById("apiUrlInput").value.trim();
+      if (!targetUrl) {
+        throw new Error("Web App URL is missing. Please contact the owner.");
+      }
+
+      const res = await fetch(targetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ action }, payload))
+      });
+
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
       } catch (e) {
-        showErr('formErr', e.message);
+        throw new Error("Unexpected server response. Please try again.");
+      }
+      if (!json.ok) {
+        throw new Error(json.error || "Request failed.");
+      }
+      return json;
+    }
+
+    /* ==================== ACTIONS ==================== */
+    async function handleUnlock(isAuto = false) {
+      hideAlert("lockAlert");
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!isAppsScriptEnv) {
+        const enteredUrl = document.getElementById("apiUrlInput").value.trim();
+        if (enteredUrl) state.apiUrl = enteredUrl;
+        if (!state.apiUrl) {
+          showAlert("lockAlert", "Please paste the Apps Script Web App URL.", "error");
+          return;
+        }
+      }
+      if (!pin) {
+        if (!isAuto) showAlert("lockAlert", "Please enter your PIN.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("unlockBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking PIN...";
+
+      try {
+        const data = await callBackend("dropper_list_properties", { pin });
+        state.pin = pin;
+        state.properties = data.properties || [];
+
+        if (document.getElementById("rememberPin").checked) {
+          localStorage.setItem(STORAGE_KEYS.pin, pin);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.pin);
+        }
+        if (state.apiUrl) {
+          localStorage.setItem(STORAGE_KEYS.url, state.apiUrl);
+        }
+
+        renderProperties();
+        document.getElementById("lockCard").classList.add("hidden");
+        document.getElementById("dropCard").classList.remove("hidden");
+      } catch (err) {
+        if (isAuto) localStorage.removeItem(STORAGE_KEYS.pin);
+        showAlert("lockAlert", err.message || "Invalid PIN.", "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Submit Meter Photo(s)';
+        btn.textContent = "Unlock Meter Drop";
       }
     }
 
-    function resetForAnother() {
-      document.getElementById('mainFile').value = '';
-      document.getElementById('subFile').value = '';
-      document.getElementById('mainPrev').classList.add('hidden');
-      document.getElementById('subPrev').classList.add('hidden');
-      document.getElementById('notesInput').value = '';
-      document.getElementById('doneCard').classList.add('hidden');
-      document.getElementById('formCard').classList.remove('hidden');
-    }
-
-    function lockDropper() {
-      STATE.pin = '';
-      document.getElementById('pinInput').value = '';
-      document.getElementById('formCard').classList.add('hidden');
-      document.getElementById('pinCard').classList.remove('hidden');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const apiParam = params.get('api');
-      if (apiParam && apiParam.includes('script.google.com')) {
-        STATE.apiUrl = apiParam.trim().split('?')[0];
-        try { localStorage.setItem(API_KEY, STATE.apiUrl); } catch (e) {}
-        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
-      } else {
-        try { STATE.apiUrl = localStorage.getItem(API_KEY) || ''; } catch (e) {}
-      }
-
-      if (!STATE.apiUrl) {
-        document.getElementById('manualApiWrap').classList.remove('hidden');
-      }
-
-      document.getElementById('pinInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') unlockDropper();
+    function renderProperties() {
+      const sel = document.getElementById("propertySelect");
+      sel.innerHTML = "";
+      state.properties.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name;
+        opt.dataset.mode = p.meterMode || "SINGLE_SUBMETER";
+        sel.appendChild(opt);
       });
-    });
+      updateSubMeterVisibility();
+    }
+
+    function updateSubMeterVisibility() {
+      const sel = document.getElementById("propertySelect");
+      const selected = sel.options[sel.selectedIndex];
+      const mode = selected ? selected.dataset.mode : "";
+      const subBox = document.getElementById("subBox");
+
+      if (mode === "MAIN_MINUS_SUB") {
+        subBox.classList.remove("hidden");
+      } else {
+        subBox.classList.add("hidden");
+        clearPhoto("sub");
+      }
+    }
+
+    async function handleSubmit() {
+      hideAlert("formAlert");
+
+      const submittedBy = document.getElementById("caretakerName").value.trim() || "Caretaker";
+      const propertyId = document.getElementById("propertySelect").value;
+      const readingDate = document.getElementById("readingDate").value;
+      const notes = document.getElementById("notesInput").value.trim();
+
+      if (!propertyId) {
+        showAlert("formAlert", "Please select a property.", "error");
+        return;
+      }
+      if (!state.mainPhotoBase64) {
+        showAlert("formAlert", "Please take or choose the Main / Sub Electricity Meter photo first.", "error");
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.name, submittedBy);
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading & Reading Meter...";
+
+      try {
+        const res = await callBackend("dropper_submit", {
+          pin: state.pin,
+          propertyId,
+          readingDate,
+          submittedBy,
+          notes,
+          mainPhotoBase64: state.mainPhotoBase64,
+          subPhotoBase64: state.subPhotoBase64
+        });
+
+        showAlert("formAlert", res.message || "Photo received and sent for approval. Thank you!", "success");
+        clearPhoto("main");
+        clearPhoto("sub");
+        document.getElementById("notesInput").value = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showAlert("formAlert", err.message || "Upload failed. Please check internet and try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Meter Photo(s)";
+      }
+    }
+
+    function handleLock() {
+      localStorage.removeItem(STORAGE_KEYS.pin);
+      state.pin = "";
+      clearPhoto("main");
+      clearPhoto("sub");
+      hideAlert("formAlert");
+      hideAlert("lockAlert");
+      document.getElementById("pinInput").value = "";
+      document.getElementById("dropCard").classList.add("hidden");
+      document.getElementById("lockCard").classList.remove("hidden");
+    }
+
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `alert show ${type}`;
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      el.textContent = "";
+      el.className = "alert";
+    }
   </script>
 </body>
 </html>
